@@ -1,6 +1,6 @@
-# Build and Run MOM6 benchmark test case on gaea
+## Build and Run MOM6 benchmark test case on gaea
 
-##  Getting the code
+###  Getting the code
 <pre>
 git config --global user.name "John Doe"
 git config --global user.email "John.Doe@noaa.gov"
@@ -9,7 +9,7 @@ wget ftp.gfdl.noaa.gov:/pub/nnz/tikal_201403_shared.tar.gz
 tar zxvf tikal_201403_shared.tar.gz
 </pre>
 
-## Compiling with the Intel compiler 
+### Compiling with the Intel compiler 
 
 Use specific versions of compilers and libraries to obtain the same solutions that are checked in for verification. We typically store the necessary commands in a file:
 <pre>
@@ -57,7 +57,7 @@ Finally, compile the solo MOM6 model with:
 (cd build/solo.intel.repro/; source ../../build/env/intel; make NETCDF=4 REPRO=1)
 </pre>
 
-## Running the benchmark example (test case)
+### Running the benchmark example (test case)
 Obtain an interactive shell on a gaea batch node:
 <pre>
 msub -I -lsize=32,walltime=01:00:00
