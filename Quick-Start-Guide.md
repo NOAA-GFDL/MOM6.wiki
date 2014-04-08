@@ -1,4 +1,4 @@
-## Build and Run MOM6 benchmark test case on gaea
+## Build and Run MOM6 benchmark test case
 
 ###  Getting the code
 <pre>
@@ -11,7 +11,10 @@ tar zxvf tikal_201403_shared.tar.gz
 
 ### Compiling with the Intel compiler 
 
-Use specific versions of compilers and libraries to obtain the same solutions that are checked in for verification. We typically store the necessary commands in a file:
+Use specific versions of compilers and libraries to obtain the same solutions that are checked in for verification. We typically store the necessary commands in a file. 
+
+For gaea:
+
 <pre>
 mkdir -p build/env
 cat << EOFA > build/env/intel
@@ -69,4 +72,45 @@ source build/env/intel
 cd MOM6/examples/solo_ocean/benchmark/
 mkdir -p RESTART
 aprun -n 8 ../../../../build/solo.intel.repro/MOM6
+</pre>
+
+
+### Building and Running on gfdl workstations
+
+<pre>
+mkdir -p build/env
+cat << EOFA > build/env/intel
+        module rm netcdf-3.6.1 netcdf-3.6.2 netcdf-3.6.3 netcdf-4.0.1 netcdfAll netcdf
+        module rm hdf5
+        module load ifort/11.1.073
+        module load intel_compilers
+        module use /home/sdu/publicmodules
+        module load netcdf/4.1.3s
+        module load mpich2/1.5b1
+        setenv KMP_STACKSIZE 512m
+EOFA
+
+source build/env/intel
+
+mkdir -p build/shared.intel.repro/
+(cd build/shared.intel.repro/; rm -f path_names; \
+../../bin/list_paths ../../shared; \
+mv path_names path_names.orig; egrep -v "atmos_ocean_fluxes|coupler_types|coupler_util" path_names.orig > path_names; \
+../../bin/mkmf -t ../../site/gfdl-ws/intel.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
+
+(cd build/shared.intel.repro/; source ../../build/env/intel; make NETCDF=4 REPRO=1 libfms.a)
+
+mkdir -p build/solo.intel.repro/
+(cd build/solo.intel.repro/; rm -f path_names; \
+../../bin/list_paths ./ ../../MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ../../shared/; \
+../../bin/mkmf -t ../../site/gfdl-ws/intel.mk -p MOM6 -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names; \
+ln -sf ../shared.intel.repro/*.{o,mod} .)
+
+(cd build/solo.intel.repro/; source ../../build/env/intel; make NETCDF=4 REPRO=1)
+
+
+source build/env/intel
+cd MOM6/examples/solo_ocean/benchmark/
+mkdir -p RESTART
+mpirun -np 8 ../../../../build/solo.intel.repro/MOM6
 </pre>
