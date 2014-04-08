@@ -1,3 +1,5 @@
+# Build and Run MOM6 benchmark test case on gaea
+
 ##  Getting the code
 <pre>
 git config --global user.name "John Doe"
