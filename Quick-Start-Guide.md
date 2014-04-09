@@ -1,13 +1,15 @@
 ## Build and Run MOM6 benchmark test case
 
 ###  Getting the code
-<pre>
+```
+
 git config --global user.name "John Doe"
 git config --global user.email "John.Doe@noaa.gov"
 git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6.git MOM6
 wget ftp.gfdl.noaa.gov:/pub/nnz/tikal_201403_shared.tar.gz
 tar zxvf tikal_201403_shared.tar.gz
-</pre>
+
+```
 
 ### Compiling with the Intel compiler 
 
@@ -15,9 +17,9 @@ Use specific versions of compilers and libraries to obtain the same solutions th
 
 For gaea:
 
-<pre>
+```
+
 mkdir -p build/env
-</pre>
 cat << EOFA > build/env/intel
 <pre>
 module unload PrgEnv-pgi
@@ -29,7 +31,8 @@ module load PrgEnv-intel/4.0.46
 module switch intel intel/12.0.5.220
 module load netcdf/4.2.0
 EOFA
-</pre>
+
+```
 
 This way you can simply type <pre>source build/env/intel</pre> to load up the correct environment.
 
@@ -79,11 +82,10 @@ aprun -n 8 ../../../../build/solo.intel.repro/MOM6
 
 ### Building and Running on gfdl workstations
 
-<pre>
+```
 mkdir -p build/env
-</pre>
+
 cat << EOFA > build/env/intel
-<pre>
         module rm netcdf-3.6.1 netcdf-3.6.2 netcdf-3.6.3 netcdf-4.0.1 netcdfAll netcdf
         module rm hdf5
         module load ifort/11.1.073
@@ -117,4 +119,5 @@ source build/env/intel
 cd MOM6/examples/solo_ocean/benchmark/
 mkdir -p RESTART
 mpirun -np 8 ../../../../build/solo.intel.repro/MOM6
-</pre>
+
+```
