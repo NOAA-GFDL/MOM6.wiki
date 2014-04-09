@@ -1,4 +1,4 @@
-## Build and Run MOM6 benchmark test case
+## Build and Run MOM6 solo test cases
 
 ###  Getting the code
 ```
@@ -65,7 +65,7 @@ Finally, compile the solo MOM6 model with:
 (cd build/solo.intel.repro/; source ../../build/env/intel; make NETCDF=4 REPRO=1)
 </pre>
 
-### Running the benchmark example (test case)
+### Running the "benchmark" test case
 Obtain an interactive shell on a gaea batch node:
 <pre>
 msub -I -lsize=32,walltime=01:00:00
@@ -79,6 +79,33 @@ mkdir -p RESTART
 aprun -n 8 ../../../../build/solo.intel.repro/MOM6
 </pre>
 
+### Variations of benchmark test
+
+The benchmark test case is an example of a regional ocean model with two (hypothetical) ocean basins  connected via a channel.  The idealized shape of the basins (i.e., ocean mask), topography and grids are generated at run-time so there is no need for input grid files. The initial conditions are also set at runtime. 
+
+The grid resolution is set at NIGLOBAL x NJGLOBAL = 360x180  (1/4 degree for the region in this test case). If desired, this can be changed via an input file (MOM_override) in the working directory. 
+E.g. to make the model 4 times bigger one could do this in the workdir:
+
+```
+cd MOM6/examples/solo_ocean/benchmark/
+cat << EOF > MOM_override 
+#override NIGLOBAL = 720
+#override NJGLOBAL = 360
+EOF
+
+```
+
+The default total run time of this test is 2 days. This can be changed by adding the following lines to input.nml in the working directory:
+
+```
+cd MOM6/examples/solo_ocean/benchmark/
+cat << EOF >> input.nml
+ &ocean_solo_nml
+        months = 0
+        days = 20 /
+EOF
+
+```
 
 ### Building and Running on gfdl workstations
 
