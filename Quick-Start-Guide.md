@@ -17,7 +17,9 @@ For gaea:
 
 <pre>
 mkdir -p build/env
+</pre>
 cat << EOFA > build/env/intel
+<pre>
 module unload PrgEnv-pgi
 module unload PrgEnv-pathscale
 module unload PrgEnv-intel
@@ -79,7 +81,9 @@ aprun -n 8 ../../../../build/solo.intel.repro/MOM6
 
 <pre>
 mkdir -p build/env
+</pre>
 cat << EOFA > build/env/intel
+<pre>
         module rm netcdf-3.6.1 netcdf-3.6.2 netcdf-3.6.3 netcdf-4.0.1 netcdfAll netcdf
         module rm hdf5
         module load ifort/11.1.073
