@@ -2,13 +2,11 @@
 
 ###  Getting the code
 ```
-
 git config --global user.name "John Doe"
 git config --global user.email "John.Doe@noaa.gov"
 git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6.git MOM6
 wget ftp.gfdl.noaa.gov:/pub/nnz/tikal_201403_shared.tar.gz
 tar zxvf tikal_201403_shared.tar.gz
-
 ```
 
 ### Compiling with the Intel compiler 
@@ -16,12 +14,9 @@ tar zxvf tikal_201403_shared.tar.gz
 Use specific versions of compilers and libraries to obtain the same solutions that are checked in for verification. We typically store the necessary commands in a file. 
 
 For gaea:
-
 ```
-
 mkdir -p build/env
 cat << EOFA > build/env/intel
-<pre>
 module unload PrgEnv-pgi
 module unload PrgEnv-pathscale
 module unload PrgEnv-intel
@@ -31,53 +26,47 @@ module load PrgEnv-intel/4.0.46
 module switch intel intel/12.0.5.220
 module load netcdf/4.2.0
 EOFA
-
 ```
-
 This way you can simply type <pre>source build/env/intel</pre> to load up the correct environment.
 
 It is best to compile the shared code separately from the model code (proves quicker when building multiple versions of the model):
-<pre>
+```
 mkdir -p build/shared.intel.repro/
 (cd build/shared.intel.repro/; rm -f path_names; \
 ../../bin/list_paths ../../shared; \
 mv path_names path_names.orig; egrep -v "atmos_ocean_fluxes|coupler_types|coupler_util" path_names.orig > path_names; \
 ../../bin/mkmf -t ../../site/ncrc/intel.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
-</pre>
+```
 The above creates the file build/shared.intel.repro/Makefile which you can use to build the fms library:
-<pre>
+```
 (cd build/shared.intel.repro/; source ../../build/env/intel; make NETCDF=4 REPRO=1 libfms.a)
-</pre>
-
+```
 If it completes cleanly, you can now setup a compilation folder for the MOM6 code:
-<pre>
+```
 mkdir -p build/solo.intel.repro/
 (cd build/solo.intel.repro/; rm -f path_names; \
 ../../bin/list_paths ./ ../../MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ../../shared/; \
 ../../bin/mkmf -t ../../site/ncrc/intel.mk -p MOM6 -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names; \
 ln -sf ../shared.intel.repro/*.{o,mod} .)
-</pre>
-
+```
 This step creates the "pathnames" file, which lists the source code that will be compiled.  One generally does NOT need to recreate the makefile or pathnames file.  But if any new module has been added, or there have been changes to the dependencies between modules (e.g., changed use statements), THEN one needs to recreate the pathnames file, using the commands listed above.  
 
 Finally, compile the solo MOM6 model with:
-<pre>
+```
 (cd build/solo.intel.repro/; source ../../build/env/intel; make NETCDF=4 REPRO=1)
-</pre>
-
+```
 ### Running the "benchmark" test case
 Obtain an interactive shell on a gaea batch node:
-<pre>
+```
 msub -I -lsize=32,walltime=01:00:00
-</pre>
-
+```
 To run the benchmark test:
-<pre>
+```
 source build/env/intel
 cd MOM6/examples/solo_ocean/benchmark/
 mkdir -p RESTART
 aprun -n 8 ../../../../build/solo.intel.repro/MOM6
-</pre>
+```
 
 ### Variations of benchmark test
 
@@ -92,7 +81,6 @@ cat << EOF > MOM_override
 #override NIGLOBAL = 720
 #override NJGLOBAL = 360
 EOF
-
 ```
 
 The default total run time of this test is 2 days. This can be changed by adding the following lines to input.nml in the working directory:
@@ -104,7 +92,6 @@ cat << EOF >> input.nml
         months = 0
         days = 20 /
 EOF
-
 ```
 
 ### Building and Running on gfdl workstations
@@ -141,10 +128,8 @@ ln -sf ../shared.intel.repro/*.{o,mod} .)
 
 (cd build/solo.intel.repro/; source ../../build/env/intel; make NETCDF=4 REPRO=1)
 
-
 source build/env/intel
 cd MOM6/examples/solo_ocean/benchmark/
 mkdir -p RESTART
 mpirun -np 8 ../../../../build/solo.intel.repro/MOM6
-
 ```
