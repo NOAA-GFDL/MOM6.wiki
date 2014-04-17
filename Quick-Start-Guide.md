@@ -56,40 +56,6 @@ Finally, compile the solo MOM6 model with:
 (cd build/solo.intel.repro/; source ../../build/env/intel; make NETCDF=4 REPRO=1)
 ```
 
-### Compiling on gaea with the GNU compiler 
-
-```
-mkdir -p build/env
-cat << EOFA > build/env/gnu
-module unload PrgEnv-pgi
-module unload PrgEnv-pathscale
-module unload PrgEnv-intel
-module unload PrgEnv-gnu
-module unload PrgEnv-cray
-module load PrgEnv-gnu
-module load netcdf/4.2.0
-EOFA
-
-source build/env/gnu
-
-mkdir -p build/shared.gnu.repro/
-(cd build/shared.gnu.repro/; rm -f path_names; \
-../../bin/list_paths ../../shared; \
-mv path_names path_names.orig; egrep -v "atmos_ocean_fluxes|coupler_types|coupler_util" path_names.orig > path_names; \
-../../bin/mkmf -t ../../site/ncrc/gnu.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
-
-(cd build/shared.gnu.repro/; source ../../build/env/gnu; make NETCDF=4 REPRO=1 libfms.a)
-
-mkdir -p build/solo.gnu.repro/
-(cd build/solo.gnu.repro/; rm -f path_names; \
-../../bin/list_paths ./ ../../MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ../../shared/; \
-../../bin/mkmf -t ../../site/ncrc/gnu.mk -p MOM6 -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names; \
-ln -sf ../shared.gnu.repro/*.{o,mod} .)
-
-(cd build/solo.gnu.repro/; source ../../build/env/gnu; make NETCDF=4 REPRO=1)
-
-```
-
 ### Running the "benchmark" test case
 Obtain an interactive shell on a gaea batch node:
 ```
@@ -129,6 +95,39 @@ cat << EOF >> input.nml
 EOF
 ```
 
+### Building on gaea with the GNU compiler 
+
+```
+mkdir -p build/env
+cat << EOFA > build/env/gnu
+module unload PrgEnv-pgi
+module unload PrgEnv-pathscale
+module unload PrgEnv-intel
+module unload PrgEnv-gnu
+module unload PrgEnv-cray
+module load PrgEnv-gnu
+module load netcdf/4.2.0
+EOFA
+
+source build/env/gnu
+
+mkdir -p build/shared.gnu.repro/
+(cd build/shared.gnu.repro/; rm -f path_names; \
+../../bin/list_paths ../../shared; \
+mv path_names path_names.orig; egrep -v "atmos_ocean_fluxes|coupler_types|coupler_util" path_names.orig > path_names; \
+../../bin/mkmf -t ../../site/ncrc/gnu.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
+
+(cd build/shared.gnu.repro/; source ../../build/env/gnu; make NETCDF=4 REPRO=1 libfms.a)
+
+mkdir -p build/solo.gnu.repro/
+(cd build/solo.gnu.repro/; rm -f path_names; \
+../../bin/list_paths ./ ../../MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ../../shared/; \
+../../bin/mkmf -t ../../site/ncrc/gnu.mk -p MOM6 -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names; \
+ln -sf ../shared.gnu.repro/*.{o,mod} .)
+
+(cd build/solo.gnu.repro/; source ../../build/env/gnu; make NETCDF=4 REPRO=1)
+
+```
 ### Building and Running on gfdl workstations
 
 ```
