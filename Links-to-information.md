@@ -1,3 +1,5 @@
-Due to the restricted access, most wiki content is currently kept on GFDL's internal wiki at http://wiki.gfdl.noaa.gov/index.php/MOM6.
+Due to the limited number of users with access to this GitHub repository, most wiki content is currently kept on GFDL's internal wiki at http://wiki.gfdl.noaa.gov/index.php/MOM6.
 
-The MOM6 repositories policies document is available as a [google doc](https://docs.google.com/a/noaa.gov/document/d/1tSHmsUftkyqBfryBMkROitiIeekGQpTMe4p55JFxxUQ). If you are outside of NOAA, you will be asked to request access.
+We will be migrating content to GitHub as needed and in time for making the repository public.
+
+The [[MOM6 repository policies]] document is now hosted here on GitHub.
