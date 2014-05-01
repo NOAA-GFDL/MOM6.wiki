@@ -5,8 +5,9 @@
 git config --global user.name "John Doe"
 git config --global user.email "John.Doe@noaa.gov"
 git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6.git MOM6
+git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-FMS.git shared
 wget ftp.gfdl.noaa.gov:/pub/nnz/tikal_201403_shared.tar.gz
-tar zxvf tikal_201403_shared.tar.gz
+tar zxvf tikal_201403_shared.tar.gz bin site
 ```
 
 ### Compiling with the Intel compiler 
@@ -166,4 +167,44 @@ source build/env/intel
 cd MOM6/examples/solo_ocean/benchmark/
 mkdir -p RESTART
 mpirun -np 8 ../../../../build/solo.intel.repro/MOM6
+```
+
+### Build/Run on titan with the Intel compiler 
+
+```
+mkdir -p build/env
+cat << EOFA > build/env/intel
+module unload PrgEnv-pgi
+module unload PrgEnv-pathscale
+module unload PrgEnv-intel
+module unload PrgEnv-gnu
+module unload PrgEnv-cray
+module load PrgEnv-intel
+module load netcdf
+module load git/1.8.4.1
+EOFA
+
+source build/env/intel
+
+mkdir -p build/shared.intel.repro/
+(cd build/shared.intel.repro/; rm -f path_names; \
+../../bin/list_paths ../../shared; \
+mv path_names path_names.orig; egrep -v "atmos_ocean_fluxes|coupler_types|coupler_util" path_names.orig > path_names; \
+../../bin/mkmf -t ../../site/ncrc/intel.mk -p libfms.a -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names)
+
+(cd build/shared.intel.repro/; source ../../build/env/intel; make NETCDF=4 REPRO=1 libfms.a)
+
+mkdir -p build/solo.intel.repro/
+(cd build/solo.intel.repro/; rm -f path_names; \
+../../bin/list_paths ./ ../../MOM6/{config_src/dynamic,config_src/solo_driver,src/{*,*/*}}/ ../../shared/; \
+../../bin/mkmf -t ../../site/ncrc/intel.mk -p MOM6 -c "-Duse_libMPI -Duse_netCDF -DSPMD" path_names; \
+ln -sf ../shared.intel.repro/*.{o,mod} .)
+
+(cd build/solo.intel.repro/; source ../../build/env/intel; make NETCDF=4 REPRO=1)
+
+source build/env/intel
+cd MOM6/examples/solo_ocean/benchmark/
+mkdir -p RESTART
+mpirun -np 8 ../../../../build/solo.intel.repro/MOM6
+
 ```
