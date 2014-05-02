@@ -26,7 +26,7 @@ A **repository** primarily contains files and their history. It may also contain
 
 **Merging** combines histories from two branches or repositories and is implemented in one of two ways: i) by stacking changes consecutively (known as a fast-forward), or ii) by creating a new merged state (a conventional merge).
 
-<b>Pull</b>ing is essentially a "fetch" followed by a "Äúmerge"Äù for the current branch you are on.
+<b>Pull</b>ing is essentially a "fetch" followed by a "ÔøΩÔøΩmerge"ÔøΩÔøΩ for the current branch you are on.
 
 <b>Fork</b>ing is a web-based analog of cloning. A fork is new repository that looks like a snapshot of the parent repository. There is a virtual connection between the two repositories but commits (pushes) are independent and forks thus are potentially static unless explicitly updated. Forks allow development by a user without interference with the parent repository. To work with a fork, the user must clone with the url of the fork, or add the fork as a second remote.
 
@@ -71,7 +71,7 @@ These branch naming conventions apply to the MOM6 GitHub repository but reflect 
     <td>Used for experimental commits which might be dead-end. No restrictions.</td>
   </tr>
   <tr>
-    <td>public<sup>1</sup>Ä†</td>
+    <td>public<sup>1</sup>ÔøΩÔøΩ</td>
     <td>Publicly released code.</td>
     <td>This may lag the city releases if there is non-published work at risk of exposure.</td>
   </tr>
@@ -133,6 +133,7 @@ All commits require a text log. git allows short logs to be provided via a comma
 
 ```
 One-line summarizing the commit in <=50 characters
+
 Detailed explanation of the commit, rationale, issues addresses, etc.
 goes after a blank line (THE BLANK LINE IS VERY IMPORTANT). Also:
  - It is helpful to use an ascii pseudo-formatting like
