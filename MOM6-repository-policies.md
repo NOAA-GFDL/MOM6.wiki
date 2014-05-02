@@ -149,6 +149,14 @@ Here is a ruler:
 ```
 A discussion/recommendation about commit messages can be found [here](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).
 
+### Useful summary line
+
+It can be challenging to get enough information into the short summary line and so the 50 character limit is not a hard limit. Too little information is worse than not enough information. A summary line such as "Bug fix" almost useless. "Bug fix in MOM_ALE.F90" is better and "Bug fix: uninitialized variable (dXdYdZ) in MOM_ALE.F90" is even better despite being 55 characters.
+
+### Short-hand to indicate answer changes
+
+To indicate when a commit changes answers (i.e. when a timestats.* file was updated) please insert an asterisk (*) to the summary line, e.g. "*Bug fix: uninitialized variable (dXdYdX) in MOM_ALL", which is 52 characters long. This helps us track experiment evolution. When ansers change, the commit message should list the experiments for which the answers changed.
+
 # Workflows
 
 There are several flavors of workflow depending on access and role. 
