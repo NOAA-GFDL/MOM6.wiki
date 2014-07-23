@@ -6,8 +6,8 @@ git config --global user.name "John Doe"
 git config --global user.email "John.Doe@noaa.gov"
 git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6.git MOM6
 git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-FMS.git shared
-wget ftp.gfdl.noaa.gov:/pub/nnz/tikal_201403_shared.tar.gz
-tar zxvf tikal_201403_shared.tar.gz bin site
+wget ftp.gfdl.noaa.gov:/pub/nnz/tikal_201406_group_update_shared.tar.gz
+tar zxvf tikal_201406_group_update_shared.tar.gz
 ```
 
 ### Compiling with the Intel compiler 
