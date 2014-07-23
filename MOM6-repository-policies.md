@@ -71,7 +71,7 @@ These branch naming conventions apply to the MOM6 GitHub repository but reflect 
     <td>Used for experimental commits which might be dead-end. No restrictions.</td>
   </tr>
   <tr>
-    <td>public<sup>1</sup>��</td>
+    <td>public<sup>1</sup></td>
     <td>Publicly released code.</td>
     <td>This may lag the city releases if there is non-published work at risk of exposure.</td>
   </tr>
@@ -79,7 +79,7 @@ These branch naming conventions apply to the MOM6 GitHub repository but reflect 
 
 1 new suggestion to better accommodate FMS policies.
 
- A [schematic](branch_schematic.png) shows how branches can be related.
+A [schematic](branch_schematic.png) shows how branches can be related.
 
 ### Comment on the style of branch names
 
