@@ -26,7 +26,7 @@ A **repository** primarily contains files and their history. It may also contain
 
 **Merging** combines histories from two branches or repositories and is implemented in one of two ways: i) by stacking changes consecutively (known as a fast-forward), or ii) by creating a new merged state (a conventional merge).
 
-<b>Pull</b>ing is essentially a "fetch" followed by a "��merge"�� for the current branch you are on.
+<b>Pull</b>ing is essentially a "fetch" followed by a "merge" for the current branch you are on.
 
 <b>Fork</b>ing is a web-based analog of cloning. A fork is new repository that looks like a snapshot of the parent repository. There is a virtual connection between the two repositories but commits (pushes) are independent and forks thus are potentially static unless explicitly updated. Forks allow development by a user without interference with the parent repository. To work with a fork, the user must clone with the url of the fork, or add the fork as a second remote.
 
@@ -308,12 +308,23 @@ What this does is checkout the branch user/aja/stuff and then makes sure it is u
 4. If everything passes muster, you should now merge back onto dev/master with:
 ```
 git checkout dev/master
-git merge user/aja/stuff
+git merge --no-ff user/aja/stuff
 ```
 5. The last step is to push your changes to github. There is a choice here:
 
     1. You can simply issue `git push origin dev/master`. The pull request should now appear as "closed" on the web-site.
     2. OR, if there were no conflicts and the web-page has the icon ![image alt text](merge_pull_request.png) you can complete the merge via the web. This latter option has one advantage which is that you can annotate the handling of the request ie. write comments whilst closing the request.
+
+### Tip
+
+GitHub recommends the above approach but you can reduce the number of times you test a pull request by doing the following instead:
+```
+git fetch origin
+git checkout -b user/aja/stuff origin/user/aja/stuff
+git checkout dev/master
+git merge --no-ff --no-commit user/aja/stuff
+```
+Now test, and if everything passes, finish up with ```git commit```. If things fail, ```git reset HEAD``` will un-stage the merge and you can cleanup. This method is shorter if things work but longer if there is a problem with the code.
 
 ## Handling a pull request from GitLab
 
