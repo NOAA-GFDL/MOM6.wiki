@@ -1,24 +1,30 @@
-## Build and Run MOM6 solo test cases
+# Download, build and run MOM6 solo test cases
 
-###  Getting the code
+##  Getting the code
+
+First, make sure your have git setup properly. You only have to do this once:
 ```
 git config --global user.name "John Doe"
-git config --global user.email "John.Doe@noaa.gov"
+git config --global user.email "John.Doe@noaa.gov"`
+```
+
+This step obtains the MOM6 source code:
+```
 git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6.git MOM6
 ```
-If you have access to https://github.com/CommerceGov/NOAA-GFDL-FMS then
+You should also have access to https://github.com/CommerceGov/NOAA-GFDL-FMS, in which case:
 ```
-git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-FMS.git shared
+git clone git@github.com:CommerceGov/NOAA-GFDL-FMS.git shared
 ```
 otherwise
 ```
-wget ftp.gfdl.noaa.gov:/pub/nnz/tikal_201406_group_update_shared.tar.gz
-tar zxvf tikal_201406_group_update_shared.tar.gz
+wget ftp.gfdl.noaa.gov:/pub/nnz/tikal_201409.tar.gz
+tar zxvf tikal_201409.tar.gz
 ```
 
-### Compiling with the Intel compiler 
+## Compiling with the Intel compiler 
 
-Use specific versions of compilers and libraries to obtain the same solutions that are checked in for verification. We typically store the necessary commands in a file. 
+Use specific versions of compilers and libraries to obtain the same solutions that are checked in for verification. We typically store the necessary commands in a file, as follows.
 
 For gaea:
 ```
@@ -63,7 +69,7 @@ Finally, compile the solo MOM6 model with:
 (cd build/solo.intel.repro/; source ../../build/env/intel; make NETCDF=4 REPRO=1)
 ```
 
-### Running the "benchmark" test case
+## Running the "benchmark" test case
 Obtain an interactive shell on a gaea batch node:
 ```
 msub -I -lsize=32,walltime=01:00:00
@@ -102,6 +108,8 @@ cat << EOF >> input.nml
 EOF
 ```
 
+## Other builds
+
 ### Building on gaea with the GNU compiler 
 
 ```
@@ -135,6 +143,7 @@ ln -sf ../shared.gnu.repro/*.{o,mod} .)
 (cd build/solo.gnu.repro/; source ../../build/env/gnu; make NETCDF=4 REPRO=1)
 
 ```
+
 ### Building and Running on gfdl workstations
 
 ```
