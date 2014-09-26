@@ -18,8 +18,8 @@ git clone git@github.com:CommerceGov/NOAA-GFDL-FMS.git shared
 ```
 otherwise
 ```
-wget ftp.gfdl.noaa.gov:/pub/nnz/tikal_201409.tar.gz
-tar zxvf tikal_201409.tar.gz
+wget ftp.gfdl.noaa.gov:/pub/aja/tikal_201409.tgz
+tar zxvf tikal_201409.tgz
 ```
 
 ## Compiling with the Intel compiler 
