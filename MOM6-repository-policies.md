@@ -40,6 +40,10 @@ The GitHub repository requires you to have a GitHub account. If you are a federa
 
 The GitLab repository is accessible from within the GFDL firewall and through ssh tunnels or https from our HPCs. The GitLab repository is strictly read-only and mirrors the entirety of the GitHub MOM6 repository. The mirroring process occurs at 15 minutes intervals. Any GFDL user can use GitLab, can clone the GitLab repository and can create forks of the repository to which they can then write. The GitLab front end is at: [http://gitlab.gfdl.noaa.gov](http://gitlab.gfdl.noaa.gov).
 
+## MOM6 versus MOM6-examples repository
+
+Everything that applies to the MOM6 repository also applies to the MOM6-examples repository. As of October 2014, the MOM6 repository exclusively contains source code while everything else, namely the configuration data and tools, reside in the MOM6-examples repository.
+
 ## Branches on MOM6 repositories
 
 These branch naming conventions apply to the MOM6 GitHub repository but reflect both i) the FMS policies (adopted on other repositories) and ii) a recommendation of best practices for personal repositories forked by users.
@@ -159,7 +163,7 @@ To indicate when a commit changes answers (i.e. when a timestats.* file was upda
 
 # Workflows
 
-There are several flavors of workflow depending on access and role. 
+There are several flavors of workflow depending on access and role. Note that these use cases are written for a single repository for brevity. Since MOM6, SIS2 and MOM6-examples are spread out over linked repositories the actual commit procedure is a little longer than indicated here. See the work flow use cases on the [MOM6-exmples wiki](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/wiki).
 
 ## 1. A core-developer working on GitHub
 
