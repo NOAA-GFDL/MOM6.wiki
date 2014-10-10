@@ -14,12 +14,7 @@ git clone --recursive git@github.com:CommerceGov/NOAA-GFDL-MOM6.git MOM6
 ```
 You should also have access to https://github.com/CommerceGov/NOAA-GFDL-FMS, in which case:
 ```
-git clone git@github.com:CommerceGov/NOAA-GFDL-FMS.git shared
-```
-otherwise
-```
-wget ftp.gfdl.noaa.gov:/pub/aja/tikal_201409.tgz
-tar zxvf tikal_201409.tgz
+git clone -b user/z1l/ulm_block git@github.com:CommerceGov/NOAA-GFDL-FMS.git shared
 ```
 
 ## Compiling with the Intel compiler 
