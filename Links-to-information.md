@@ -2,4 +2,4 @@ Due to the limited number of users with access to this GitHub repository, most w
 
 We will be migrating content to GitHub as needed and in time for making the repository public.
 
-The [[MOM6 repository policies]] document is now hosted here on GitHub.
+The [MOM6 repository policies](https://github.com/CommerceGov/NOAA-GFDL-MOM6-examples/wiki/MOM6-repository-policies) document is now hosted here on GitHub.
