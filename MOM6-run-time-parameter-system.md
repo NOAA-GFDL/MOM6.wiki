@@ -11,10 +11,15 @@ Run-time parameters are provided to the model in two phases:
 
 ## FMS provided MOM6 parameters
 
-All FMS derived MOM6 parameters reside in the namelist MOM6_nml. The parameters are
-- MOM6_restart: If equal to ‘n’ will run a new run (i.e. will not read a restart file). If equal to ‘r’ MOM6 will attempt to read a restart file.
-- param_files: A list of file names containing the MOM6 internal run-time parameters. Typically param_files=’MOM6_input’,’MOM6_override’ where the file MOM6_input contains all the non-default parameters that define a “baseline” experiment and MOM6_override will be either empty (for baseline) or contain a few parameters that define a “derived” experiment (that differs from the baseline). This helps keep the parameter lists concise and enables easy comparison of parameters in related experiments.
-- restart_input_dir, restart_output_dir, and output_directory: These specify the directories for reading input files, writing restart files, and writing many non-restart files.
+All FMS derived MOM6 parameters reside in the namelist MOM6_nml. The parameters are:
+<dl>
+<dt>MOM6_restart</dt>
+<dd>If equal to ‘n’ will run a new run (i.e. will not read a restart file). If equal to ‘r’ MOM6 will attempt to read a restart file.</dd>
+<dt>param_files</dt>
+<dd>A list of file names containing the MOM6 internal run-time parameters. Typically param_files=’MOM6_input’,’MOM6_override’ where the file MOM6_input contains all the non-default parameters that define a “baseline” experiment and MOM6_override will be either empty (for baseline) or contain a few parameters that define a “derived” experiment (that differs from the baseline). This helps keep the parameter lists concise and enables easy comparison of parameters in related experiments.</dd>
+<dt>restart_input_dir, restart_output_dir, and output_directory</dt>
+<dd>These specify the directories for reading input files, writing restart files, and writing many non-restart files.</dd>
+</dl>
 
 ## Other MOM6-relevant FMS parameters
 
@@ -34,9 +39,9 @@ We still support an older cpp-macro inspired syntax but will deprecate support i
 
 Parameter names must be constructed from the characters [A-Za-z0-9_] and by soft convention are upper case. The “`!`” character is a remark or comment indicator; all subsequent text on that line is ignored.
 
-Parameters that are not specified in the parameter files may assume a default value.
+Parameters that are not specified in the parameter files may assume a default value. It is not an error to specify a parameter more than once with the same value. It is an error to specify different values.
 
-The keyword `#override` indicates that this parameter specification takes precedence over other specifications. It is **not** an error to have two #override define statements for a single parameter with the same values. It is an error to have two #override define statements with different values.
+The keyword `#override` indicates that this parameter specification takes precedence over other specifications. It is **not** an error to have two #override specifications for a single parameter with the same values. It is an error to have two #override statements with different values.
 
 The __soon to be deprecated__ #define keyword causes the parameter to assume the provided value (or in the case of logical parameters to be set to .TRUE.). If the parameter has a default value, the value provided will be assumed and the default value ignored. It is not an error to have two #define statements for a single parameter with the same values. It is an error to have two #define statements with different values.
 
