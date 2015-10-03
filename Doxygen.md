@@ -1,6 +1,6 @@
 # Using Doxygen
 
-This page outlines the use of [doxygen](http://www.stack.nl/~dimitri/doxygen/) in MOM6. See [generating HTML with doxygen](#generation-of-html-documentation-using-doxygen) at the bottom of this page to locally generate the HTML documentation while you are developing. Instructions for uploading the HTML to the [MOM6 API documentation](http://noaa-gfdl.github.io/MOM6/APIs/) site are outlined in the README.md of the [gh-pages  branch](https://github.com/NOAA-GFDL/MOM6/tree/gh-pages).
+This page outlines the use of [doxygen](http://www.stack.nl/~dimitri/doxygen/) in MOM6. See [generating HTML with doxygen](#generating-html-with-doxygen) at the bottom of this page to locally generate the HTML documentation while you are developing. Instructions for uploading the HTML to the [MOM6 API documentation](http://noaa-gfdl.github.io/MOM6/APIs/) site are outlined in the README.md of the [gh-pages  branch](https://github.com/NOAA-GFDL/MOM6/tree/gh-pages).
 
 ***
 
