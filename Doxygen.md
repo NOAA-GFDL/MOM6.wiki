@@ -53,6 +53,10 @@ Subroutine descriptions should be easily readable in the code. They do not neces
 !> Integrates forward-in-time the MEKE eddy energy equation.
 !! See \ref section_MEKE_equations
 subroutine step_forward_MEKE(MEKE, h, visc, dt, G, CS)
+```
+
+Arguments documentation should be on the same line, if possible, using `!<`. If not the a comment above the argument declaration uses `!>`, and after uses, `!<`. All raw data-type arguments need units.
+```fortran
   type(MEKE_type),                       pointer       :: MEKE !< MEKE data
   real, dimension(NIMEM_,NJMEM_,NKMEM_), intent(in)    :: h    !< Layer thickness (m or kg m-2)
   type(vertvisc_type),                   intent(in)    :: visc !< The vertical viscosity type
@@ -62,6 +66,8 @@ subroutine step_forward_MEKE(MEKE, h, visc, dt, G, CS)
   ! Local variables
   integer :: i, j, k
 ```
+
+Doxygen does not document variables local to a subroutine or function. There is no harm in using the `!<` notation to associate comments with variables and it does make the meaning clearer.
 
 ***
 
