@@ -6,7 +6,7 @@ This page outlines the use of [doxygen](http://www.stack.nl/~dimitri/doxygen/) i
 
 ## Doxygen style guide
 
-Doxygen comments begin with `!>` or `!<` and can be continued with the same marker or `!!`.
+Doxygen comments begin with `!>` or `!<`, the bracket-direction indicating the Fortran line with which the comment is associated. Multi-line comments are indicated using `!!` with no blank lines within the multi-line comment.
 
 The [documentation for doxygen](http://www.stack.nl/~dimitri/doxygen/manual/index.html) itself is quite comprehensive.
 
