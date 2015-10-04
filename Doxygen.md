@@ -6,6 +6,10 @@ This page outlines the use of [doxygen](http://www.stack.nl/~dimitri/doxygen/) i
 
 ## Doxygen style guide
 
+Doxygen comments begin with `!>` or `!<` and can be continued with the same marker or `!!`.
+
+The [documentation for doxygen](http://www.stack.nl/~dimitri/doxygen/manual/index.html) itself is quite comprehensive.
+
 ### Module documentation
 
 #### Header
@@ -46,9 +50,23 @@ type, public :: MEKE_CS ; private
                         !! to account for the surface intensification of MEKE.
 ```
 
+#### Equations
+
+Equations are facilitated using LaTeX markup between `\f$ ... \f$` or `\f[ ... \f]` delineations. The delineations themselves make comments less readable so we prefer to use equations only in the [module description](#module-description) at the bottom of the module. This is not a hard rule, just a preference.
+```fortran
+!! \subsection section_KPP_nutshell KPP in a nutshell
+!!
+!! Large et al., 1994, decompose the parameterized boundary layer turbulent flux of a scalar, \f$ s \f$, as
+!! \f[ \overline{w^\prime s^\prime} = -K \partial_z s + K \gamma_s(\sigma), \f]
+!! where \f$ \sigma = -z/h \f$ is a non-dimensional coordinate within the boundary layer of depth \f$ h \f$.
+!! \f$ K \f$ is the eddy diffusivity and is a function of position within the boundary layer as well as a
+!! function of the surface forcing:
+!! \f[ K = h w_s(\sigma) G(\sigma) . \f]
+```
+
 #### Subroutines and functions
 
-Subroutine descriptions should be easily readable in the code. They do not necessarily have to be short but human readable. If equations are needed we prefer to put them in a section of the [module description](#module-description) at the bottom of the file:
+Subroutine descriptions should be easily readable in the code. They do not necessarily have to be short but human readable. If equations are needed we prefer to put them in a section of the [module description](#module-description) which will appear at the bottom of the file:
 ```fortran
 !> Integrates forward-in-time the MEKE eddy energy equation.
 !! See \ref section_MEKE_equations
