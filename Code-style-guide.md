@@ -6,16 +6,21 @@ Code style is typically a personal choice. When  styles clash
 
 - No tabs
 - No trailing white space
-- Indents should be consistent (some amount used in contiguous blocks)
+- Indents should be consistent (same amount used in contiguous blocks)
 - Preferred indent is 2 spaces
-- No white space between a function name and the parenthesis
+  - "preferred" might understate the reaction invoked by other indent amounts! :wink:
+- No white space between a function name and the opening parenthesis
 - White space after all language token
   - `if(a==0)` is legal fortran but bad style. Use `if (a==0)` instead.
+  - `if (a == 0)` is even better, since `==` is a language token.
 
 ## Local variables
 
 - Local variable declarations appear after all the dummy argument declarations. We typically use `  ! Local variables` to delineate between the argument and local variable declarations.
-- Local variables should preferably be descriptive multi-character names meaningful in their context, e.g. `del_rho_int` (delta rho at interface). If using a highly abbreviated or short name, the declaration **MUST** be commented.
+- Local variables should preferably be descriptive multi-character names meaningful in their context, e.g. `del_rho_int` (delta rho at interface).
+ - If using a highly abbreviated or short name, the declaration **MUST** be commented.
+ - Multi-word names should use [snake_case](https://en.wikipedia.org/wiki/Snake_case) (e.g. `delta_rho`).
+   - snake_case admittedly used more characters than [camelCase](https://en.wikipedia.org/wiki/CamelCase) but unfortunately doxygen interprets the Fortran standard too literally and throws away any attempts to use CamelCase. We briefly adopted CamelCase for new cod but are systematically replacing it as we [[doxygen]]-ize existing code.
 
 ## Loop indices
 
@@ -27,7 +32,7 @@ Code style is typically a personal choice. When  styles clash
 ## Global / module data
 
 - Absolutely **NO**!
-- There are a few exceptions which are strictly for debugging non-shared memory applications. Do not use these as an excuse for added module data.
+- There are a few exceptions which are strictly for debugging non-shared memory applications. Do not use these as an excuse for adding module data.
 
 ## Data flow
 
