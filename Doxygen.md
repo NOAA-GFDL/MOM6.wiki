@@ -38,7 +38,7 @@ end module MOM_MEKE
 
 #### Module data types
 
-Many MOM6 modules have there own "control structures" and defined types:
+Many MOM6 modules have their own "control structures" and defined types:
 ```fortran
 !> Control structure that contains MEKE parameters and diagnostics handles
 type, public :: MEKE_CS ; private
