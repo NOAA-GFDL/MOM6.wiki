@@ -7,7 +7,7 @@ MOM6 has an extensive set of parameters that are set at run-time by parsing an i
 Run-time parameters are provided to the model in two phases:
 
 1. A very small set of logistical parameters are read as namelist variables from the FMS parameter file input.nml. One of these logistical parameters is a list of ascii files that contain all the other run-time parameters.
-1. All of the above-named parameter files is scanned for MOM6 model parameters, default values assigned and replaced, conflicts detected and various parameter summaries logged to files and/or the standard output.
+1. All of the above-named parameter files are scanned for MOM6 model parameters, default values assigned and replaced, conflicts detected and various parameter summaries logged to files and/or the standard output.
 
 ## FMS provided MOM6 parameters
 
