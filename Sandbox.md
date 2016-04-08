@@ -1,1 +1,1 @@
-![Arakawa C grid](https://raw.githubusercontent.com/wiki/NOAA-GFDL/MOM6/images/Arakawa_C_grid.svg)
+![Arakawa C grid](https://cdn.rawgit.com/wiki/NOAA-GFDL/MOM6/images/Arakawa_C_grid.svg)
