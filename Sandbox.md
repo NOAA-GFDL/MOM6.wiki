@@ -1,1 +1,0 @@
-![Arakawa C grid](images/Arakawa_C_grid.svg)
