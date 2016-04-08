@@ -1,1 +1,1 @@
-![Arakawa C grid](images/branch_schematic.png)
+![Arakawa C grid](images/Arakawa_C_grid.svg)
