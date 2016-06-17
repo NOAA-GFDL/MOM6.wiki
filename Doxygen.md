@@ -24,9 +24,9 @@ module MOM_MEKE
 
 #### Module description
 
-The high-level or verbose module description should be place at the end of the module, immediately above the `end module` statement:
+The high-level or verbose module description should be place at the end of the module, immediately _above_ the `end module` statement. Also note that the module name provided to the doxygen command `\namespace` should be in all lowercase (because doxygen adheres to the case insensitive Fortran convention):
 ```fortran
-!> \class mom_meke
+!> \namespace mom_meke
 !!
 !! \section section_MEKE The Mesoscale Eddy Kinetic Energy (MEKE) framework
 !!
@@ -49,6 +49,16 @@ type, public :: MEKE_CS ; private
                         !! eddy velocity, i.e. sqrt(2*MEKE). This should be less than 1
                         !! to account for the surface intensification of MEKE.
 ```
+
+#### Grouped variables
+Most variables and objects should be individually documented but some select kinds can be grouped, particularly the handles for diagnostics and clocks. e.g.
+```fortran
+!>@{
+!! Diagnostic identifier
+integer :: id_u = -1, id_v = -1, id_h = -1
+!>@}
+```
+will document each "id" with the same label "Diagnostic identifier".
 
 #### Equations
 
