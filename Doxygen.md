@@ -103,7 +103,7 @@ Doxygen does not document variables local to a subroutine or function. There is 
 
 [doxygen](http://www.stack.nl/~dimitri/doxygen/) requires cmake, flex and bison to be available on your platform. The MOM6 documentation also requries graphviz/dot.
 
-Place the latest version of doxygen next within the `MOM6/` directory:
+Place the latest version of doxygen within the `MOM6/` directory and build doxygen:
 ```bash
 cd MOM6-examples/src/MOM6
 git clone https://github.com/doxygen/doxygen
@@ -111,9 +111,17 @@ git clone https://github.com/doxygen/doxygen
 (cd doxygen; make)
 ```
 
-To use doxygen to generate HTML do the following:
+To generate HTML do the following:
 ```bash
 ./doxygen/bin/doxygen .doxygen
 ```
-
+and the generated HTML will appear in a new directory `html/`. The front-page is called `html/index.html`.
 This will create HTML files in the directory `html/`. Point your browser to `html/index.html` to look at the generated documentation.
+
+## Updating the gh-pages branch
+
+**WARNING:** We re-write history on the `gh-pages` branch.
+
+The volume of the generated content is so huge that if we kept every version of it on the `gh-pages` branch the repository would grow uncontrollably. To avoid this, we keep place changes to style-sheet, front-pages, etc., on branch `gh-pages-static` and then "reset" branch `gh-pages` to the HEAD of branch `gh-pages-static`.
+
+The procedure for updating the published doxygen-generated content is given in [README.md on the gh-pages-static](https://github.com/NOAA-GFDL/MOM6/tree/gh-pages-static) branch. 
