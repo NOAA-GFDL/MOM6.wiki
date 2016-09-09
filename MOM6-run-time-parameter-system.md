@@ -6,20 +6,15 @@ MOM6 has an extensive set of parameters that are set at run-time by parsing an i
 
 Run-time parameters are provided to the model in two phases:
 
-1. A very small set of logistical parameters are read as namelist variables from the FMS parameter file input.nml. One of these logistical parameters is a list of ascii files that contain all the other run-time parameters.
+1. A very small set of logistical parameters are read as namelist variables from the FMS parameter file `input.nml`. One of these logistical parameters is a list of ascii files that contain all the other run-time parameters.
 1. All of the above-named parameter files are scanned for MOM6 model parameters, default values assigned and replaced, conflicts detected and various parameter summaries logged to files and/or the standard output.
 
-## FMS provided MOM6 parameters
+## Namelist parameters (`input.nml`)
 
-All FMS derived MOM6 parameters reside in the namelist MOM6_nml. The parameters are:
-<dl>
-<dt>MOM6_restart</dt>
-<dd>If equal to ‘n’ will run a new run (i.e. will not read a restart file). If equal to ‘r’ MOM6 will attempt to read a restart file.</dd>
-<dt>param_files</dt>
-<dd>A list of file names containing the MOM6 internal run-time parameters. Typically param_files=’MOM6_input’,’MOM6_override’ where the file MOM6_input contains all the non-default parameters that define a “baseline” experiment and MOM6_override will be either empty (for baseline) or contain a few parameters that define a “derived” experiment (that differs from the baseline). This helps keep the parameter lists concise and enables easy comparison of parameters in related experiments.</dd>
-<dt>restart_input_dir, restart_output_dir, and output_directory</dt>
-<dd>These specify the directories for reading input files, writing restart files, and writing many non-restart files.</dd>
-</dl>
+All FMS derived MOM6 parameters reside in the namelist `MOM_input_nml` in the file `input.nml`. The parameters are:
+- `input_filename` - If equal to ‘n’ will run a new run (i.e. will not read a restart file). If equal to ‘r’ MOM6 will attempt to read a restart file.
+- `parameter_filename` - A list of file names containing the MOM6 internal run-time parameters. Typically param_files=’MOM6_input’,’MOM6_override’ where the file MOM6_input contains all the non-default parameters that define a “baseline” experiment and MOM6_override will be either empty (for baseline) or contain a few parameters that define a “derived” experiment (that differs from the baseline). This helps keep the parameter lists concise and enables easy comparison of parameters in related experiments.
+- `restart_input_dir`, `restart_output_dir`, and `output_directory` - These specify the directories for reading input files, writing restart files, and writing many non-restart files.
 
 ## Other MOM6-relevant FMS parameters
 
@@ -27,14 +22,9 @@ The namelist ocean_solo_nml may have the integer parameters secs, hours, days, m
 
 ## MOM6 parameter file syntax
 
-The general syntax specification in a MOM6 parameter file is
+The general syntax for an entry in a MOM6 parameter file is
 ```
 [!]#[override] PARAMETER_NAME = value[,value][...][!comments]
-```
-
-We still support an older cpp-macro inspired syntax but will deprecate support in the future:
-```
-[!]#[override]define|undef PARAMETER_NAME value[,value][...][!comments]
 ```
 
 Parameter names must be constructed from the characters [A-Za-z0-9_] and by soft convention are upper case. The “`!`” character is a remark or comment indicator; all subsequent text on that line is ignored.
@@ -56,13 +46,13 @@ VECTOR = 1.0,2.0	! Set the array VECTOR to [1.0, 2.0]
 NAMES = ‘abc’,’xyz’	! Set the strings NAMES to ‘abc’,’xyz’
 #override DO_THIS = False	! Set the Boolean to .FALSE., ignoring the above specification
 #override HALF = 0.25	! Set the value of HALF to 0.25, ignoring the above value
-#override HALF = 0.25	! Set the value of HALF to 0.25, ignoring the above value
+#override HALF = 0.25	! Same as the above value of HALF to 0.25 so is accepted
 ```
 
 ## Logging of parameters
 
 The subroutine that reads MOM6 parameters has also serves to log every parameter to a file set by DOCUMENT_FILE, usually “MOM6_parameter_doc”.  In addition to the name of the variable being read,  these calls contain a brief description, along with a description of the units and the default value (if any) or an indication that there is no default and that the variable must be present. For example, “DT” is always required to be present:
-```
+```fortran
   call get_param(param_file, module, "DT", CS%dt, &
              	"The (baroclinic) dynamics time step.  The time-step that \n"//&
              	"is actually used will be an integer fraction of the \n"//&
@@ -86,5 +76,5 @@ There are several techniques that are used for error checking on MOM6 parameters
 
 - Some parameters have internal error messages if they are set to nonsensical values.
 - No parameter can be set twice inconsistently without an explicit ‘#override’ specification.
-- If the run-time parameter REPORT_UNUSED_PARAMS is true, a warning will be issued for any entries in the input files that are not read in, for instance if they are misspelled.
-- Setting the run-time parameter REPORT_UNUSED_PARAMS to true causes a fatal error to bring down the model if there are any used entries in the input files.
+- If the run-time parameter REPORT_UNUSED_PARAMS is true, a warning will be issued for any entries in the input parameter files that are not read in, for instance if they are misspelled.
+- Setting the run-time parameter FATAL_UNUSED_PARAMS to true causes a fatal error that will bring down the model if there are any unused entries in the input parameter files.
