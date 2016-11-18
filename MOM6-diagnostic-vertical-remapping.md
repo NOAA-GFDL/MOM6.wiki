@@ -25,17 +25,17 @@ Before a diagnostic can be regridded it's target coordinate must be defined. For
 
 ```
 DIAG_REMAP_Z_GRID_DEF = "FILE:OM3_zgrid.nc,zw,zt" ! default = ""
-                                ! This sets the file and variable names that define the
-                                ! vertical grid used for diagnostic output remapping.
-                                !  It should look like:
-                                !  FILE:<file>,<varI>,<varL> - where <file> is a file within
-                                !                              the INPUTDIR, <varI> is
-                                !                              the name of the variable that
-                                !                              contains interface positions,
-                                !                              <varL> is the name of the variable
-                                !                              that contains layer positions,
-                                ! UNIFORM                    - vertical grid is uniform
-                                !                              between surface and max depth.
+                        ! This sets the file and variable names that define the
+                        ! vertical grid used for diagnostic output remapping.
+                        !  It should look like:
+                        !  FILE:<file>,<varI>,<varL> - where <file> is a file within
+                        !                              the INPUTDIR, <varI> is
+                        !                              the name of the variable that
+                        !                              contains interface positions,
+                        !                              <varL> is the name of the variable
+                        !                              that contains layer positions,
+                        ! UNIFORM                    - vertical grid is uniform
+                        !                              between surface and max depth.
 ``` 
 
 ### Requesting regridded diagnostics
