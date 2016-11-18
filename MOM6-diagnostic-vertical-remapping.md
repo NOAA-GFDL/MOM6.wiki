@@ -54,7 +54,15 @@ MOM6 uses the `diag_table` to specify which diagnostics will be written out. To 
 1. The creation of vertical grids by the ALE module has been 'kernelised', meaning that rather than grids being made for the whole domain in a single call it is now done on a per-column basis. This was done to allow the diagnostic regridder to create 
 2. A new module [diag_remap](https://github.com/NOAA-GFDL/MOM6/blob/dev/master/src/framework/MOM_diag_remap.F90) was created. It is responsible for runtime remapping of diagnostics and defines remapping types for all supported vertical coordinates.
 3. Extensive modifications to the `diag_mediator` were made to support transparent registering and posting of new diagnostics. 
-4. The model source code was updated in various places with calls to `diag_update_remap_grids()`. This is because the diagnostic target grids may need to be updated whenever sea surface height or the density profile changes. When the model is run in `DEBUG` mode checks exists to ensure that the target grids are updated appropriately.  
+4. The model source code was updated in various places with calls to `diag_update_remap_grids()`. This is because the diagnostic target grids may need to be updated whenever sea surface height or the density profile changes. When the model is run in `DEBUG` mode checks exists to ensure that the target grids are updated appropriately.
+
+## Testing
+
+There are currently several tests for this feature. They can be found under the title MOM6_diagnostics on the
+[ARCCSS MOM6 Jenkins page](https://climate-cms.nci.org.au/jenkins/job/mom-ocean.org/). The tests include:
+ - Check that all diagnostics available for a particular model configuration can in fact be output.
+ - Check similarity between new z* diagnostics created by this feature and the ‘old z*’ diagnostics which are created using specialised remapping code.
+ - Check similarity of some diagnostics between the new RHO diagnostics and the model ‘layer’ diags.
 
 ## Further work
 
