@@ -16,7 +16,7 @@ add the line
 
 ### Add gitlab as a remote
 ```bash
-git remote add gitlab git@gitlab.gfdl.noaa.gob:ogrp/MOM6
+git remote add gitlab git@gitlab.gfdl.noaa.gov:ogrp/MOM6
 ```
 
 ### Instigate tests
