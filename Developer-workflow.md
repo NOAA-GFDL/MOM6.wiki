@@ -23,5 +23,5 @@ git remote add gitlab git@gitlab.gfdl.noaa.gov:ogrp/MOM6
 ```bash
 git fetch [origin]
 git checkout pr/142
-git push gitlab
+git push gitlab pr/142
 ```
