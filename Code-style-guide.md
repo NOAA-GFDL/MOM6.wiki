@@ -15,6 +15,7 @@ Code style is typically a personal choice. When  styles clash
   - `if (a == 0)` is even better, since `==` is a language token.
 - Use space around the equal sign in variable assignment, but not when using a named optional argument
   - `a = b` is strongly preferred over `a=b`
+    - One exception is loop indices, where `do i=is,ie` is acceptable
   - `call fn(arg1, arg_name=a)` is strongly preferred over `call fn(arg1, arg_name = a)`
 
 ## Line length
