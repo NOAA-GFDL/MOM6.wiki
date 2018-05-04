@@ -14,6 +14,14 @@ Code style is typically a personal choice. When  styles clash
   - `if(a==0)` is legal fortran but bad style. Use `if (a==0)` instead.
   - `if (a == 0)` is even better, since `==` is a language token.
 
+## Line length
+
+Some compilers handle very long lines of code gracefully, but MOM6 needs to adhere to the Fortran standard, which is 132 characters for code, after any macro expansion.  MOM6 does use macros for some memory declarations,
+so we need to build in some added space in setting MOM6 guidelines:
+- The target maximum length for MOM6 code lines (exclusive of characters) is 100 characters
+  - 80 character lines can be much easier to read if printed; smaller lines are encouraged where they make sense
+- No lines of MOM6 code should exceed 120 characters, including comments
+
 ## Local variables
 
 - Local variable declarations appear after all the dummy argument declarations. We typically use `  ! Local variables` to delineate between the argument and local variable declarations.
@@ -39,3 +47,10 @@ Code style is typically a personal choice. When  styles clash
 - All needed data is passed via arguments to subroutines and functions, or as the returned value of a function.
 - All arguments must have declared intent, with the exception of pointers: i.e. `intent(in)`, `intent(out)`, `intent(inout)`.
 - Opaque types are preferred, i.e. referencing members of types defined in other modules is discouraged.
+
+## Documentation in code
+
+- Do it when you are writing the code in the first place!
+- All subroutines, functions, arguments, and elements of public types should be described in with dOxygen comments.
+- All real variables should have a full physical description, including units.
+- All comments should be clearly written and grammatically correct; American spelling is preferred.
