@@ -18,7 +18,7 @@ Code style is typically a personal choice. When  styles clash
 
 Some compilers handle very long lines of code gracefully, but MOM6 needs to adhere to the Fortran standard, which is 132 characters for code, after any macro expansion.  MOM6 does use macros for some memory declarations,
 so we need to build in some added space in setting MOM6 guidelines:
-- The target maximum length for MOM6 code lines (exclusive of characters) is 100 characters
+- The target maximum length for MOM6 code lines (exclusive of comments) is 100 characters
   - 80 character lines can be much easier to read if printed; smaller lines are encouraged where they make sense
 - No lines of MOM6 code should exceed 120 characters, including comments
 
