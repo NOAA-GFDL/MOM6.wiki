@@ -68,3 +68,13 @@ so we need to build in some added space in setting MOM6 guidelines:
 - All subroutines, functions, arguments, and elements of public types should be described in with dOxygen comments.
 - All real variables should have a full physical description, including units.
 - All comments should be clearly written and grammatically correct; American spelling is preferred.
+
+## Optimization for divides
+
+Divisions are prone to NaNs and relatively expensive. An optimizing compiler will often rearrange math which makes debugging divisions by zero harder to catch.
+- Many common reciprocals are pre-computed
+  - Use `Q(i,j) * G%IareaT(i,j)` instead of `Q(i,j) / G%areaT(i,j)`.
+- Never write `B / C * D` which is ambiguous to humans (not the compiler)
+  - Use `( B * D ) / C`
+- Never double divide: `A / ( A + B / C)`
+  - Use `( A * C ) / ( A * C + B)`
