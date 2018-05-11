@@ -28,7 +28,7 @@ so we need to build in some added space in setting MOM6 guidelines:
 
 ## Local variables
 
-- Local variable declarations appear after all the dummy argument declarations. We typically use `  ! Local variables` to delineate between the argument and local variable declarations.
+- Local variable declarations appear after all the dummy argument declarations, and in the case of a function the return value. We often use `  ! Local variables` to delineate between the argument and local variable declarations.
 - Local variables should preferably be descriptive multi-character names meaningful in their context, e.g. `del_rho_int` (delta rho at interface).
  - If using a highly abbreviated or short name, the declaration **MUST** be commented.
  - Multi-word names should use [snake_case](https://en.wikipedia.org/wiki/Snake_case) (e.g. `delta_rho`).
@@ -45,6 +45,17 @@ so we need to build in some added space in setting MOM6 guidelines:
 
 - Absolutely **NO**!
 - There are a few exceptions which are strictly for debugging non-shared memory applications. Do not use these as an excuse for adding module data.
+
+## Module use statements
+- Modules may use interfaces, data-types, and constant parameters from other modules via module use statements
+  - Modules may not use variables from other modules via use statements
+  - All MOM variables are passed around as explicit arguments in interfaces.
+- All module use statements must include the `, only` modifier
+
+## Implicit variables
+- Absolutely **NO**!
+- All MOM6 modules must declare `implicit none ; private`
+  - Top-level drivers (i.e., files declaring a program main()) only need `implicit none`
 
 ## Array syntax
 
