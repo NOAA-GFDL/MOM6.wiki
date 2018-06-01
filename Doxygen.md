@@ -105,7 +105,7 @@ Doxygen does not document variables local to a subroutine or function. There is 
 
 Place the latest version of doxygen within the `MOM6/` directory and build doxygen:
 ```bash
-cd MOM6-examples/src/MOM6
+cd MOM6-examples/src/MOM6/docs/
 git clone https://github.com/doxygen/doxygen
 (cd doxygen; cmake -G "Unix Makefiles" .)
 (cd doxygen; make)
@@ -113,9 +113,9 @@ git clone https://github.com/doxygen/doxygen
 
 To generate HTML do the following:
 ```bash
-./doxygen/bin/doxygen .doxygen
+./doxygen/bin/doxygen Doxyfile_nortd
 ```
-and the generated HTML will appear in a new directory `html/`. The front-page is called `html/index.html`.
+and the generated HTML will appear in a new directory `APIs/`. The front-page is called `APIs/index.html`.
 This will create HTML files in the directory `html/`. Point your browser to `html/index.html` to look at the generated documentation.
 
 ## Updating the gh-pages branch
