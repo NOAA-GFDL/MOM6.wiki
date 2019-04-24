@@ -34,6 +34,12 @@ so we need to build in some added space in setting MOM6 guidelines:
  - Multi-word names should use [snake_case](https://en.wikipedia.org/wiki/Snake_case) (e.g. `delta_rho`).
    - snake_case admittedly used more characters than [camelCase](https://en.wikipedia.org/wiki/CamelCase) but unfortunately doxygen interprets the Fortran standard too literally and throws away any attempts to use CamelCase. We briefly adopted CamelCase for new code but are systematically replacing it as we [[doxygen]]-ize existing code.
 
+## Block constructs
+
+- `do` and `if` constructs should be terminated with the combined `enddo` and `endif` statements, respectively.
+- All other block end statements separate the `end` token (e.g. `end program [label]`)
+  - Examples: `program`, `module`, `type`, `subroutine`, `function`, `interface`, `select`
+
 ## Loop indices
 
 ### Soft case convention
