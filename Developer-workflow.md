@@ -1,5 +1,7 @@
 This are an incomplete sketch of instructions for developers at GFDL. Not particularly relevant for non-GFDL users.
 
+You can also read a fuller explanation of the [[Testing pipeline (gitlab)]]
+
 ### Setup to fetch pull requests:
 
 Edit the `config` file under `.git/` for MOM6. If you have a recursive clone it might be under `.git/modules/src/MOM6/config`:
