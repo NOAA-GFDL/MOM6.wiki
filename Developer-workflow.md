@@ -2,9 +2,33 @@ This are an incomplete sketch of instructions for developers at GFDL. Not partic
 
 You can also read a fuller explanation of the [[Testing pipeline (gitlab)]]
 
-### Setup to fetch pull requests:
+## Submitting the PR to the testing repository
 
-Edit the `config` file under `.git/` for MOM6. If you have a recursive clone it might be under `.git/modules/src/MOM6/config`:
+### Add `gitlab` as a remote
+Create a remote for the GitLab test repository if it does not yet exist.
+```bash
+git remote add gitlab git@gitlab.gfdl.noaa.gov:ogrp/MOM6
+```
+
+### Fetch the GitHub pull request
+```bash
+git fetch origin pull/${ID}/head:pr/${ID}
+```
+where `${ID}` is the pull request ID.  This will create a new local branch named `pr/${ID}`.
+
+### Instigate tests
+We now switch to this branch and push it onto the remote GitLab repository.
+```bash
+git checkout pr/${ID}
+git push gitlab
+```
+The tests for `pr/${ID}` will start automatically.
+
+## Setup to fetch all pull requests:
+
+The repository can be configured so that `git fetch` will pull all GitHub PRs as branches.
+
+To enable this, edit the `config` file under `.git/` for MOM6. If you have a recursive clone it might be under `.git/modules/src/MOM6/config`:
 You should see a block that looks like
 ```
 [remote "origin"]
@@ -16,12 +40,6 @@ add the line
         fetch = +refs/pull/*/head:refs/remotes/origin/pr/*
 ```
 
-### Add gitlab as a remote
-```bash
-git remote add gitlab git@gitlab.gfdl.noaa.gov:ogrp/MOM6
-```
-
-### Instigate tests
 ```bash
 git fetch [origin]
 git checkout pr/142
