@@ -139,12 +139,10 @@ sum = reproducing_sum(array(:,:))
 
 Multiplication is also non-associative and thus not reproducible, but the impact is typically small.  Results may depend on the order of operations, most often in the least significant bit of the fractional component.
 
-For example, if `a = b = 1 + 2**-23` and `c = 1.5`, and we compute `a*b*c` in single precision, then one possible result is shown below.
+In single precision, if `a = b = 1 + 2**-23` and `c = 1.5`, then the following calculations differ:
 
-- `(a*b)*c = 1.50000036 
-- `a*(b*c) = 1.50000048
-
-The actual result will depend on the floating point rounding scheme used.
+- `(a*b)*c = 1.50000036`
+- `a*(b*c) = 1.50000048`
 
 Parentheses in multiplication operations are currently not enforced, but contributors should consider using them when applicable.
 
