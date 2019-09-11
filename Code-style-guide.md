@@ -69,6 +69,8 @@ so we need to build in some added space in setting MOM6 guidelines:
   - `tv%S = 0.` is forbidden.
 - We do allow array syntax for whole array initialization, e.g.
   - `tv%S(:,:,:) = 0.`
+- We do allow array syntax for identical copies, e.g.
+  - `S_tmp(:,:,:) = tv%S(:,:,:)`
 - We do not allow whole array-syntax for math expressions that include halos  because halos are not guaranteed to have valid data:
   - `tmp(:,:) = 1.0 / G%areaT(:,:)` might have zeros in the halo region.
   - `call post_data(id_AT, G%areaT(:,:)*tv%(T(:,:,1))` is wrong because it can use uninitialized data in halos.
