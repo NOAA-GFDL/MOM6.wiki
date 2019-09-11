@@ -95,3 +95,60 @@ Divisions are prone to NaNs and relatively expensive. An optimizing compiler wil
   - Use `( B * D ) / C`
 - Never double divide: `A / ( A + B / C)`
   - Use `( A * C ) / ( A * C + B)`
+
+
+## Arithmetic reproducibility
+
+Floating point operations are sensitive to the order of operations (associativity), which can not generally be guaranteed due to compiler serialization and optimization.
+
+
+### Addition
+
+Addition operations must be done in pairs.  When more than one addition is required, the order should be specified using parentheses.
+
+- This is bad:
+  - `z = a + b + c`
+- This is good:
+  - `z = (a + b) + c`
+
+Ideally, the order of operation should be chosen to give the best accuracy.  For example, if `a = 1.` `b = -1.` and `c = 1.e-20`, then the order should be chosen to preserve the residual value.
+
+- This is bad:
+  - `a + (b + c) == 0.`
+- This is good:
+  - `(a + b) + c == 1.e-20`
+
+Not only does this impact reproducibility, but the second choice is more accurate and avoids a potential division by zero.
+
+All operations should be ordered, but no particular ordering is enforced.  Contributors are encouraged to consider the most accurate order of operations.
+
+
+### Communication
+
+Floating point operations across MPI ranks are volatile, since the order can change depending on the state of the network.  Functions such as `MPI_Reduce` will not generally be reproducible when used for floating point arithmetic.
+
+When performing summations over MPI ranks, use the `reproducing_sum` function.
+```
+use MOM_coms, only: reproducing_sum
+...
+sum = reproducing_sum(array(:,:))
+```
+
+
+### Multiplication
+
+Multiplication is also non-associative and thus not reproducible, but the impact is typically small.  Results may depend on the order of operations, most often in the least significant bit of the fractional component.
+
+For example, if `a = b = 1 + 2**-23` and `c = 1.5`, and we compute `a*b*c` in single precision, then one possible result is shown below.
+
+- `(a*b)*c = 1.50000036 
+- `a*(b*c) = 1.50000048
+
+The actual result will depend on the floating point rounding scheme used.
+
+Parentheses in multiplication operations are currently not enforced, but contributors should consider using them when applicable.
+
+
+### Trascendental functions
+
+Use of transcendental functions, such as trigonometric functions, non-integer powers, and logarithms, are often implementation-dependent and should be avoided when possible.
