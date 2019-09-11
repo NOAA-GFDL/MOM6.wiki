@@ -123,7 +123,7 @@ Not only does this impact reproducibility, but the second choice is more accurat
 All operations should be ordered, but no particular ordering is enforced.  Contributors are encouraged to consider the most accurate order of operations.
 
 
-### Communication
+### Global summation
 
 Floating point operations across MPI ranks are volatile, since the order can change depending on the state of the network.  Functions such as `MPI_Reduce` will not generally be reproducible when used for floating point arithmetic.
 
