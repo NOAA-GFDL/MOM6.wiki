@@ -56,7 +56,7 @@ Most variables and objects should be individually documented but some select kin
 !>@{
 !! Diagnostic identifier
 integer :: id_u = -1, id_v = -1, id_h = -1
-!!@}
+!>@}
 ```
 will document each "id" with the same label "Diagnostic identifier".
 
