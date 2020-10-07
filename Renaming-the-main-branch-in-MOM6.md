@@ -39,7 +39,7 @@ Assuming your "origin" remote has already renamed "dev/master" to "main" then yo
 ```
 git checkout dev/master
 git branch -m dev/master main
-git branch --track origin main
+git branch main --set-upstream-to origin/main
 ```
 
 You can not do this until the origin has actually renamed their branches.
