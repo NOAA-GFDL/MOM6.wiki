@@ -124,6 +124,18 @@ Not only does this impact reproducibility, but the second choice is more accurat
 
 All operations should be ordered, but no particular ordering is enforced.  Contributors are encouraged to consider the most accurate order of operations.
 
+We avoid the Fortran `sum()` function since the result is dependent on the order of operations within the summation. Using explicit loops allows us to define the order of summation. So
+```
+a = sum(b(:))
+```
+should be 
+```
+a = 0.
+do k = 1, nz
+  a = a + b(k)
+enddo
+```
+
 
 ### Global summation
 
