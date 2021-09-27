@@ -1,6 +1,11 @@
 # MOM6 code style guide
 
-Code style is typically a personal choice. When  styles clash
+MOM6 makes use of Fortran2003 with some judicious use of Fortran2008 constructs, but it does not use any extensions
+beyond what is in those standards.  To help keep the code readily understandable, this page
+makes recommendations about how to use or not use the various features of the modern Fortran language.
+
+Code style is typically a personal choice, but when styles clash it can lead to discord.  These
+standards have been adopted in an attempt to promote harmony and clarity.
 
 ## White space
 
