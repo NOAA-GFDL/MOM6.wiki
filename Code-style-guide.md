@@ -9,6 +9,7 @@ Code style is typically a personal choice. When  styles clash
 - Indents should be consistent (same amount used in contiguous blocks)
 - Preferred indent is 2 spaces
   - "preferred" might understate the reaction invoked by other indent amounts! :wink:
+- Continuation lines should be indented at least 4 spaces, but more space can be used if it helps align lines
 - No white space between a function name and the opening parenthesis
 - White space after all language token
   - `if(a==0)` is legal fortran but bad style. Use `if (a==0)` instead.
